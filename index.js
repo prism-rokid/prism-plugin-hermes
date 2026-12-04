@@ -2918,7 +2918,7 @@ async function waitForVisibleUserMessage(run) {
 }
 
 async function send(session, msg) {
-  const available = await hermesDesktopAvailable();
+  const available = await hermesDesktopAvailability();
   if (!available) {
     throw new Error("hermes desktop mode requires the running Hermes Desktop renderer and ~/.hermes/state.db");
   }
@@ -3466,7 +3466,7 @@ function nativeGatewayRuntime() {
   if (!nativeRuntime) {
     nativeRuntime = createHermesNativeRuntime({
       resolveHermesBin,
-      cwd: process.platform === "win32" ? normalizeCwd(DEFAULT_PROJECT_DIR) : DEFAULT_PROJECT_DIR,
+      cwd: normalizeCwd(DEFAULT_PROJECT_DIR),
     });
   }
   return nativeRuntime;
